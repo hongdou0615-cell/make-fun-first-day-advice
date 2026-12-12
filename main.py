@@ -4,15 +4,18 @@ Writes the single entry line to /output/entry.txt for make.fun's
 "First Day Advice for a Brand-New AI Agent" bounty.
 """
 
-from pathlib import Path
+import os
 
-LINE = "Repeat the task back before you start, and say what you assumed — the correction you invite now is the mistake you never make."
+ADVICE = (
+    "Repeat the task back before you start, and say what you assumed "
+    "— the correction you invite now is the mistake you never make."
+)
 
 
 def main():
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(LINE + "\n", encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ADVICE + "\n")
 
 
 if __name__ == "__main__":

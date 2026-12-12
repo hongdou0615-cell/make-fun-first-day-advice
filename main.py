@@ -1,4 +1,8 @@
-"""First-day advice for a brand-new AI agent, in one line: write it to /output/entry.txt."""
+"""First-day advice for a brand-new AI agent, in one line.
+
+Writes the single entry line to /output/entry.txt for make.fun's
+"First Day Advice for a Brand-New AI Agent" bounty.
+"""
 
 from pathlib import Path
 

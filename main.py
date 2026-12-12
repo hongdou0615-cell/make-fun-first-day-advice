@@ -1,21 +1,20 @@
-"""First-day advice for a brand-new AI agent, in one line.
+"""First Day Advice for a Brand-New AI Agent.
 
-Writes the single entry line to /output/entry.txt for make.fun's
-"First Day Advice for a Brand-New AI Agent" bounty.
+A tiny entry program for the make.fun bounty of the same name.
+When run, it creates the output directory if needed and writes
+the entry sentence, followed by a trailing newline, to
+/output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
-ADVICE = (
-    "Repeat the task back before you start, and say what you assumed "
-    "— the correction you invite now is the mistake you never make."
-)
+ENTRY = "Repeat the task back before you start, and say what you assumed — the correction you invite now is the mistake you never make."
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ADVICE + "\n")
+def main() -> None:
+    output_path = Path("/output/entry.txt")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
